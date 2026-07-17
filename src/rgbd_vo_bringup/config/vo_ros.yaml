@@ -1,0 +1,43 @@
+rgbd_vo_node:
+  ros__parameters:
+    world_frame: vo_world
+    camera_frame: camera_link
+    publish_tf: true
+    publish_debug: true
+    max_path_length: 2000
+    sync_tolerance_seconds: 0.025
+    random_seed: 7
+    orb:
+      nfeatures: 2000
+      scale_factor: 1.2
+      nlevels: 8
+      edge_threshold: 31
+      first_level: 0
+      wta_k: 2
+      score_type: 0
+      patch_size: 31
+      fast_threshold: 20
+      use_clahe: false
+    matcher:
+      ratio_threshold: 0.75
+      use_mutual_check: true
+      max_hamming_distance: 64
+    depth:
+      scale: 0.0002
+      min: 0.2
+      max: 5.0
+    pnp:
+      min_correspondences: 15
+      min_inliers: 12
+      min_inlier_ratio: 0.25
+      ransac_iterations: 200
+      reprojection_error_px: 3.0
+      confidence: 0.999
+      method: 1
+      enable_refine_lm: true
+    motion:
+      min_inliers: 12
+      min_inlier_ratio: 0.25
+      max_reprojection_rmse_px: 3.0
+      max_translation_m: 0.25
+      max_rotation_deg: 25.0

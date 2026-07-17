@@ -1,0 +1,26 @@
+/**:
+  ros__parameters:
+    min_depth: 0.2                    # m, inclusive valid range
+    max_depth: 5.0                    # m, inclusive valid range
+    depth_scale: 0.001                # m per uint16 depth unit
+    use_local_depth_filter: false     # optional 3x3 median-deviation rejection
+    local_depth_deviation_threshold: 0.03  # m; used only when filter is enabled
+    voxel_leaf_size: 0.02             # m
+    mean_k: 20                        # neighbors for StatisticalOutlierRemoval
+    stddev_mul_threshold: 1.0         # standard deviation multiplier
+    radius: 0.05                      # m, RadiusOutlierRemoval search radius
+    min_neighbors: 3                  # minimum neighbors inside radius
+    plane_distance_threshold: 0.04    # m, RANSAC inlier distance; V2 global default
+    plane_max_iterations: 100         # iterations
+    constrain_plane_normal: false     # enable expected-normal constraint
+    plane_axis_x: 0.0                 # unitless expected normal X
+    plane_axis_y: 0.0                 # unitless expected normal Y
+    plane_axis_z: 1.0                 # unitless expected normal Z
+    plane_eps_angle: 0.35             # rad, accepted normal deviation
+    cluster_tolerance: 0.06           # m
+    min_cluster_size: 20              # points
+    max_cluster_size: 100000          # points
+    use_voxel_filter: true
+    use_outlier_filter: false             # synthetic default; enable after sensor-specific tuning
+    use_radius_filter: false
+    remove_plane: true

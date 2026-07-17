@@ -1,0 +1,10 @@
+Panels:
+  - Class: rviz_common/Displays
+Visualization Manager:
+  Global Options: {Fixed Frame: camera_link}
+  Displays:
+    - {Class: rviz_default_plugins/Grid, Name: Grid, Enabled: true}
+    - {Class: rviz_default_plugins/TF, Name: TF, Enabled: true}
+    - {Class: rviz_default_plugins/PointCloud2, Name: Filtered Cloud, Topic: {Value: /points_filtered, Reliability Policy: Best Effort}, Size (Pixels): 3, Enabled: true}
+    - {Class: rviz_default_plugins/PointCloud2, Name: Non Plane, Topic: {Value: /points_non_plane, Reliability Policy: Best Effort}, Size (Pixels): 3, Enabled: true}
+    - {Class: rviz_default_plugins/MarkerArray, Name: Obstacles, Marker Topic: {Value: /obstacle_markers}, Enabled: true}

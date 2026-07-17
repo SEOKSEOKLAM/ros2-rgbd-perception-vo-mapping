@@ -1,0 +1,44 @@
+%YAML:1.0
+---
+# Unified tracking parameters for fr1/xyz development and fr1/desk validation.
+# T_a_b maps points from frame b into frame a. Ground truth is never read by the runner.
+camera_fx: 517.306408
+camera_fy: 516.469215
+camera_cx: 318.643040
+camera_cy: 255.313989
+camera_width: 640
+camera_height: 480
+depth_scale: 0.0002
+min_depth: 0.2
+max_depth: 5.0
+association_max_difference: 0.02
+orb_nfeatures: 2000
+orb_scale_factor: 1.2
+orb_nlevels: 8
+orb_edge_threshold: 31
+orb_first_level: 0
+orb_wta_k: 2
+orb_score_type: 0
+orb_patch_size: 31
+orb_fast_threshold: 20
+orb_use_clahe: 0
+matcher_ratio_threshold: 0.75
+matcher_use_mutual_check: 1
+matcher_max_hamming_distance: 64
+matcher_min_raw_matches: 20
+matcher_min_valid_correspondences: 15
+pnp_min_correspondences: 15
+pnp_min_inliers: 12
+pnp_min_inlier_ratio: 0.25
+pnp_ransac_iterations: 200
+pnp_reprojection_error_px: 3.0
+pnp_confidence: 0.999
+pnp_method: 1
+pnp_enable_refine_lm: 1
+motion_min_inliers: 12
+motion_min_inlier_ratio: 0.25
+motion_max_reprojection_rmse_px: 3.0
+motion_max_translation_m: 0.25
+motion_max_rotation_deg: 25.0
+max_consecutive_failures: 3
+random_seed: 7

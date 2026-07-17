@@ -1,0 +1,19 @@
+%YAML:1.0
+---
+calibration_type: synthetic
+image_width: 640
+image_height: 480
+camera_matrix: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [ 1.3835017505498665e+03, 0., 3.1766113350767642e+02, 0.,
+       1.5865978583409415e+03, 2.3594967500176136e+02, 0., 0., 1. ]
+distortion_coefficients: !!opencv-matrix
+   rows: 1
+   cols: 5
+   dt: d
+   data: [ -8.1562892402404252e-01, 1.2613919484619353e+02,
+       5.4954254542433738e-02, -2.8596971663919477e-02,
+       -4.6200021921590733e+03 ]
+mean_reprojection_error: 3.6795858170553825e-01

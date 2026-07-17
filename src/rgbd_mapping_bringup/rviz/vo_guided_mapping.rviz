@@ -1,0 +1,15 @@
+Panels:
+  - Class: rviz_common/Displays
+Visualization Manager:
+  Global Options:
+    Fixed Frame: vo_world
+  Displays:
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Global PointCloud2
+      Topic: /mapping/global_cloud
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Current Keyframe PointCloud2
+      Topic: /mapping/current_keyframe
+    - Class: rviz_default_plugins/Path
+      Name: VO Keyframe Path
+      Topic: /mapping/keyframe_path

@@ -1,0 +1,10 @@
+synthetic_rgbd_publisher:
+  ros__parameters:
+    width: 320              # pixels
+    height: 240             # pixels
+    fps: 10.0               # Hz
+    seed: 42                # deterministic RNG seed
+    frame_id: camera_link
+    scene: multi_obstacle   # single_obstacle, multi_obstacle, noisy_depth, partial_occlusion
+    fx: 280.0               # pixels
+    fy: 280.0               # pixels

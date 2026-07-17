@@ -1,0 +1,35 @@
+/camera/color/image_raw:
+  history: keep_last
+  depth: 100
+  reliability: best_effort
+  durability: volatile
+/camera/depth/image_raw:
+  history: keep_last
+  depth: 100
+  reliability: best_effort
+  durability: volatile
+/camera/camera_info:
+  history: keep_last
+  depth: 100
+  reliability: best_effort
+  durability: volatile
+/points_raw:
+  history: keep_last
+  depth: 100
+  reliability: best_effort
+  durability: volatile
+/points_filtered:
+  history: keep_last
+  depth: 100
+  reliability: best_effort
+  durability: volatile
+/obstacles:
+  history: keep_last
+  depth: 100
+  reliability: reliable
+  durability: volatile
+/local_costmap:
+  history: keep_last
+  depth: 100
+  reliability: reliable
+  durability: volatile

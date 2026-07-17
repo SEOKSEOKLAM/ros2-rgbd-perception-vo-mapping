@@ -1,0 +1,18 @@
+vo_guided_mapping_node:
+  ros__parameters:
+    min_depth_m: 0.2
+    max_depth_m: 2.0
+    depth_scale: 0.0002
+    pixel_stride: 2
+    frame_voxel_size_m: 0.02
+    map_voxel_size_m: 0.04
+    minimum_observations_per_voxel: 1
+    maximum_voxels: 2000000
+    min_translation_m: 0.10
+    min_rotation_deg: 8.0
+    min_frame_gap: 3
+    max_frame_gap: 15
+    publish_global_cloud: true
+    global_cloud_publish_rate_hz: 0.5
+    save_directory: mapping_output
+    save_on_shutdown: false

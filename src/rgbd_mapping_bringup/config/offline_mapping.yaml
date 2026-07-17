@@ -1,0 +1,28 @@
+%YAML:1.0
+---
+camera_fx: 517.306408
+camera_fy: 516.469215
+camera_cx: 318.643040
+camera_cy: 255.313989
+camera_width: 640
+camera_height: 480
+min_depth_m: 0.2
+max_depth_m: 2.0
+depth_scale: 0.0002
+pixel_stride: 2
+frame_voxel_size_m: 0.02
+map_voxel_size_m: 0.04
+enable_frame_voxel_filter: 1
+enable_map_voxel_fusion: 1
+color_fusion_mode: mean
+minimum_observations_per_voxel: 1
+maximum_voxels: 2000000
+keyframe_min_translation_m: 0.10
+keyframe_min_rotation_deg: 8.0
+keyframe_min_frame_gap: 3
+keyframe_max_frame_gap: 15
+minimum_vo_inlier_ratio: 0.25
+maximum_vo_reprojection_rmse_px: 3.0
+accept_degraded_frames: 0
+association_max_difference_s: 0.02
+evaluation_voxel_size_m: 0.03

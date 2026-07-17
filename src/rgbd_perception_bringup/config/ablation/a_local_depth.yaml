@@ -1,0 +1,21 @@
+/**:
+  ros__parameters:
+    min_depth: 0.2
+    max_depth: 5.0
+    depth_scale: 0.001
+    use_local_depth_filter: true
+    local_depth_deviation_threshold: 0.03
+    voxel_leaf_size: 0.02
+    mean_k: 20
+    stddev_mul_threshold: 1.0
+    radius: 0.05
+    min_neighbors: 3
+    plane_distance_threshold: 0.025
+    plane_max_iterations: 100
+    cluster_tolerance: 0.06
+    min_cluster_size: 20
+    max_cluster_size: 100000
+    use_voxel_filter: true
+    use_outlier_filter: false
+    use_radius_filter: false
+    remove_plane: true

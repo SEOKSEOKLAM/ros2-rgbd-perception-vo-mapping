@@ -1,0 +1,13 @@
+Panels:
+  - Class: rviz_common/Displays
+Visualization Manager:
+  Global Options: {Fixed Frame: camera_link}
+  Displays:
+    - {Class: rviz_default_plugins/TF, Name: TF, Enabled: true}
+    - {Class: rviz_default_plugins/Image, Name: RGB, Topic: {Value: /camera/color/image_raw, Reliability Policy: Best Effort}, Enabled: true}
+    - {Class: rviz_default_plugins/Image, Name: Depth, Topic: {Value: /camera/depth/image_raw, Reliability Policy: Best Effort}, Enabled: true}
+    - {Class: rviz_default_plugins/PointCloud2, Name: Raw Cloud, Topic: {Value: /points_raw, Reliability Policy: Best Effort}, Size (Pixels): 2, Enabled: true}
+    - {Class: rviz_default_plugins/PointCloud2, Name: Filtered Cloud, Topic: {Value: /points_filtered, Reliability Policy: Best Effort}, Size (Pixels): 3, Enabled: true}
+    - {Class: rviz_default_plugins/PointCloud2, Name: Non Plane, Topic: {Value: /points_non_plane, Reliability Policy: Best Effort}, Size (Pixels): 3, Enabled: true}
+    - {Class: rviz_default_plugins/MarkerArray, Name: Obstacles, Marker Topic: {Value: /obstacle_markers}, Enabled: true}
+    - {Class: rviz_default_plugins/Map, Name: Local Occupancy Grid, Topic: {Value: /local_costmap}, Enabled: true}

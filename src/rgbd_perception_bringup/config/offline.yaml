@@ -1,0 +1,6 @@
+offline_rgbd_publisher:
+  ros__parameters:
+    sequence_path: data/sample_sequence
+    loop: false
+    fps: 10.0
+    frame_id: camera_link
