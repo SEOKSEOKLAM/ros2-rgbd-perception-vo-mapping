@@ -1,0 +1,19 @@
+{
+  "source": "accepted local release evidence; no new experiment",
+  "perception": {
+    "scenarios": ["single_obstacle", "multi_obstacle", "noisy_depth", "partial_occlusion"],
+    "precision": [1.0, 1.0, 1.0, 1.0],
+    "recall": [1.0, 1.0, 1.0, 1.0]
+  },
+  "visual_odometry": {
+    "sequences": ["fr1/xyz", "fr1/desk held-out"],
+    "ate_rmse_m": [0.06143, 0.09067],
+    "coverage": [1.0, 1.0]
+  },
+  "mapping": {
+    "sequences": ["fr1/xyz", "fr1/desk held-out"],
+    "estimated_fscore_0_10m": [0.91352, 0.855898],
+    "no_motion_fscore_0_10m": [0.45866, 0.328143],
+    "symmetric_p95_m": [0.116777, 0.137782]
+  }
+}

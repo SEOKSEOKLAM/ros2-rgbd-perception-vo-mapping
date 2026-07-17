@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite the software and the TUM RGB-D benchmark where applicable."
+title: "ROS2 RGB-D Perception, Visual Odometry and 3D Mapping"
+authors:
+  - family-names: "林"
+    given-names: "梓爍"
+    email: "a63088168@gmail.com"
+version: "1.0.0-rc1"
+date-released: "2026-07-17"
+repository-code: "https://example.invalid/replace-after-publication"
+license: "Apache-2.0"
+keywords:
+  - ROS2
+  - RGB-D
+  - visual odometry
+  - point cloud
+  - 3D mapping
+  - robotics
+# Replace repository-code with the planned GitHub URL only after the repository exists.
