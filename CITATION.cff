@@ -7,7 +7,7 @@ authors:
     email: "a63088168@gmail.com"
 version: "1.0.0-rc1"
 date-released: "2026-07-17"
-repository-code: "https://example.invalid/replace-after-publication"
+repository-code: "https://github.com/SEOKSEOKLAM/ros2-rgbd-perception-vo-mapping"
 license: "Apache-2.0"
 keywords:
   - ROS2
@@ -16,4 +16,3 @@ keywords:
   - point cloud
   - 3D mapping
   - robotics
-# Replace repository-code with the planned GitHub URL only after the repository exists.

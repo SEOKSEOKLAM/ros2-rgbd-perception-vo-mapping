@@ -4,7 +4,7 @@
 
 - [x] Independent public repository; original `.git` history not copied.
 - [x] Branch is `main`; local author email is `a63088168@gmail.com`.
-- [x] No remote and no push.
+- [x] Candidate began as an independent two-commit history with no remotes before publication.
 - [x] Local acceptance result tree replaced by public-safe summaries.
 - [x] Current-tree privacy scan passes before commit; final all-history scan passes after commit.
 - [x] No staged or historical file exceeds release limits.
@@ -16,7 +16,7 @@
 - [x] Accepted metrics, known limitations, public claim boundary, reproducibility, and interview summary.
 - [x] TUM/dependency notices, project citation, changelog, release notes, and manifest.
 - [x] Five selected images, each below 1 MB and truthfully captioned.
-- [ ] Replace the `.invalid` `repository-code` placeholder in `CITATION.cff` only after GitHub repository creation.
+- [x] `CITATION.cff` points to the final public GitHub repository URL.
 
 ## Verification
 
@@ -31,7 +31,7 @@
 
 ## CI
 
-`CI_STATUS=NOT_CREATED`. No GitHub Actions success is claimed before a remote repository exists. A minimal workflow may be added after repository creation and verified on GitHub.
+`CI_WORKFLOW_STATUS=CONFIGURED`. The workflow is part of the release candidate; the GitHub Actions run pages are the authoritative record of remote execution status.
 
 ## Final local QA record
 

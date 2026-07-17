@@ -3,7 +3,7 @@
   <name>rgbd_vo_core</name>
   <version>0.1.0</version>
   <description>ROS-independent ORB, depth and PnP-RANSAC RGB-D visual odometry.</description>
-  <maintainer email="maintainer@example.com">Maintainer</maintainer>
+  <maintainer email="a63088168@gmail.com">林梓爍</maintainer>
   <license>Apache-2.0</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
   <depend>opencv4</depend>

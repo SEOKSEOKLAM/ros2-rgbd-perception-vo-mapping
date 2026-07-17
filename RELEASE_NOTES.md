@@ -11,4 +11,4 @@ Highlights:
 - ROS2 PointCloud2, Marker, OccupancyGrid, Odometry, Path, TF, diagnostics, and map save interfaces.
 - Dataset-free automated tests and opt-in official TUM download workflow.
 
-This is not full SLAM. It has no loop closure, pose graph, global optimization, or bundle adjustment. The candidate is local-only until its future GitHub repository and CI are actually created and verified.
+This is RGB-D visual odometry, not full SLAM. Incremental mapping has no loop closure, pose graph, global optimization, or bundle adjustment. No real-camera deployment is claimed. Offline algorithm throughput is not end-to-end ROS system FPS. RViz and rosbag observations were limited by the VMware environment and are not presented as comprehensive passes.

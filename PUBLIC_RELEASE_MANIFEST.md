@@ -1,7 +1,7 @@
 # Public Release Manifest
 
-Planned repository: `SEOKSEOKLAM/ros2-rgbd-perception-vo-mapping`  
-Planned URL (does not exist at packaging time): `https://github.com/SEOKSEOKLAM/ros2-rgbd-perception-vo-mapping`  
+Repository: `SEOKSEOKLAM/ros2-rgbd-perception-vo-mapping`
+URL: `https://github.com/SEOKSEOKLAM/ros2-rgbd-perception-vo-mapping`
 Description: C++17/ROS2 RGB-D perception, ORB-PnP visual odometry, and VO-guided incremental 3D mapping evaluated on TUM RGB-D.
 
 ## ROS2 packages (10)
@@ -46,7 +46,7 @@ Description: C++17/ROS2 RGB-D perception, ORB-PnP visual odometry, and VO-guided
 
 - `LICENSE` — Apache-2.0 project license.
 - `THIRD_PARTY_NOTICES.md` — TUM attribution and dependency notices.
-- `CITATION.cff`, `CHANGELOG.md`, `RELEASE_NOTES_v1.0.0.md`.
+- `CITATION.cff`, `CHANGELOG.md`, `RELEASE_NOTES.md`.
 - `PUBLIC_RELEASE_CHECKLIST.md` and this manifest.
 
 ## Deliberately excluded
