@@ -3,6 +3,7 @@
 A C++17 and ROS2 RGB-D robotics pipeline covering point-cloud perception, ORB-PnP visual odometry, and VO-guided incremental colored 3D mapping.
 
 [![ROS 2](https://img.shields.io/badge/ROS%202-Jazzy-22314E)](https://docs.ros.org/en/jazzy/)
+[![CI](https://github.com/SEOKSEOKLAM/ros2-rgbd-perception-vo-mapping/actions/workflows/ci.yml/badge.svg)](https://github.com/SEOKSEOKLAM/ros2-rgbd-perception-vo-mapping/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 ## Results at a glance
@@ -21,24 +22,57 @@ VO and map results use the public [TUM RGB-D dataset](https://cvg.cit.tum.de/dat
 ## Architecture
 
 ```mermaid
-flowchart TD
-  A[RGB-D Input] --> B[Camera Model / Projection]
-  B --> C[Point Cloud Perception]
-  B --> D[ORB + Depth + PnP-RANSAC VO]
-  D --> E[Keyframe Selection]
-  B --> E
-  E --> F[Incremental Voxel Hash Mapping]
-  C --> G[ROS2 Perception Outputs]
-  D --> H[Odometry / Path / TF]
-  F --> I[PointCloud2 + PCD / PLY]
-  J[TUM Ground Truth] -. evaluation only .-> K[Offline SE3 Evaluation]
-  D --> K
-  F --> K
+graph TD
+    A["RGB-D images and camera intrinsics"] --> B["Camera model and depth projection"]
+    B --> C["Point-cloud perception"]
+    A --> D["ORB + Depth + PnP-RANSAC VO"]
+    B --> E["Keyframe point cloud"]
+    D --> E
+    E --> F["Incremental voxel-hash mapping"]
+    C --> G["ROS 2 perception outputs"]
+    D --> H["Odometry, Path and TF"]
+    F --> I["Global PointCloud2 and PCD/PLY"]
+    D --> K["Offline SE(3) evaluation"]
+    F --> K
+    J["TUM ground truth (evaluation only)"] -.-> K
 ```
 
 The perception, VO, and mapping paths remain separate. Ground truth never enters pose estimation, keyframe selection, or map fusion.
 
-## Selected evidence
+## Live synthetic perception demo
+
+![Live synthetic RGB-D perception in RViz2](docs/images/portfolio/rviz_synthetic_perception.png)
+
+*Live ROS 2 visualization of a deterministic synthetic RGB-D scene; not real-camera evidence.*
+
+- Filtered RGB point cloud after depth projection and geometric filtering.
+- RANSAC-removed non-plane obstacle points highlighted in red.
+- Euclidean clusters with AABB markers; IDs are per-frame cluster labels, not persistent tracking IDs.
+
+## VO trajectory evidence
+
+| TUM fr1/xyz — development sequence | TUM fr1/desk — held-out sequence with frozen parameters |
+|---|---|
+| ![fr1 xyz estimated and ground-truth XY trajectories](docs/images/portfolio/vo_trajectory_fr1_xyz.png) | ![fr1 desk estimated and ground-truth XY trajectories](docs/images/portfolio/vo_trajectory_fr1_desk.png) |
+| ATE RMSE **0.061 m**; 100% associated-frame coverage. | ATE RMSE **0.091 m**; 100% associated-frame coverage. |
+
+Both plots use fixed-scale SE(3) alignment. TUM ground truth is used post-hoc for evaluation only and never enters pose estimation or frame recovery.
+
+## VO-guided mapping visualization
+
+| TUM fr1/xyz accepted map | TUM fr1/desk accepted held-out map |
+|---|---|
+| ![fr1 xyz accepted estimated map](docs/images/portfolio/mapping_fr1_xyz.png) | ![fr1 desk accepted estimated map](docs/images/portfolio/mapping_fr1_desk.png) |
+| 76 keyframes; 11,167 map points. | 93 keyframes; 20,222 map points. |
+
+| Metric | fr1/xyz | fr1/desk held-out |
+|---|---:|---:|
+| F-score@0.10 m | **0.914** | **0.856** |
+| Symmetric p95 | **0.117 m** | **0.138 m** |
+
+**VO-guided incremental mapping, not full SLAM.** These are accepted-map visualizations of sequential VO-only fusion, with no loop closure, pose graph, global optimization, bundle adjustment, map ICP, or ground-truth correction.
+
+## Accepted quantitative evidence
 
 | | |
 |---|---|
@@ -49,7 +83,7 @@ The perception, VO, and mapping paths remain separate. Ground truth never enters
 | ![Synthetic calibration preview](docs/images/portfolio/calibration_preview.png) | |
 | Existing synthetic chessboard calibration preview; not real-camera evidence. | |
 
-Charts are deterministic renderings of accepted values in [`docs/portfolio_metrics.json`](docs/portfolio_metrics.json), not new experiments. Full local acceptance artifacts, datasets, bags, and point clouds are intentionally excluded from this public repository.
+Charts are deterministic renderings of accepted values in [`docs/portfolio_metrics.json`](docs/portfolio_metrics.json), not new experiments. The final image is a synthetic calibration preview, not real-camera calibration evidence. Full local acceptance artifacts, datasets, bags, and point clouds are intentionally excluded from this public repository.
 
 ## Modules
 
@@ -58,6 +92,17 @@ Charts are deterministic renderings of accepted values in [`docs/portfolio_metri
 - **Mapping:** VO-only keyframes, bounded incremental colored voxel hash, deterministic ASCII PCD/PLY, PointCloud2 publishing, and atomic map save service.
 
 The transform convention is `T_a_b`: points in frame `b` are transformed into frame `a`. VO accumulates `T_world_current = T_world_previous × inverse(T_current_previous)`, and mapping uses `p_world = T_world_camera × p_camera`.
+
+### Repository layout
+
+```text
+src/       10 ROS2 packages: perception, VO, mapping
+scripts/   build, demo, benchmark, and opt-in dataset download helpers
+tests/     synthetic ROS2 integration smoke test
+tools/     evaluation and reporting utilities
+docs/      algorithms, accepted public results, reproducibility, claim boundaries
+data/      small synthetic calibration assets only; TUM data is ignored
+```
 
 ## Quick start
 
@@ -78,10 +123,24 @@ colcon test-result --verbose
 No camera or dataset is required:
 
 ```bash
+# Headless synthetic pipeline:
 ./scripts/run_synthetic_demo.sh multi_obstacle
-# Optional RViz:
+
+# The same pipeline with the dedicated RViz configuration:
 RVIZ=true ./scripts/run_synthetic_demo.sh multi_obstacle
 ```
+
+The direct launch entry point is:
+
+```bash
+conda deactivate  # Repeat until no Conda environment is active.
+test "$(command -v python3)" = /usr/bin/python3
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+ros2 launch rgbd_perception_bringup synthetic_perception_rviz.launch.py
+```
+
+Use system Python 3.12. The FPS shown in RViz is rendering FPS, not algorithm throughput or end-to-end ROS system FPS. The dedicated configuration intentionally excludes the Map display because of a known VMware llvmpipe GLSL issue.
 
 ### C. TUM VO and mapping
 
@@ -115,17 +174,6 @@ ros2 run rgbd_mapping_core tum_mapping_runner \
 
 `output/` is a local working directory; generated maps must not be committed. Detailed evaluation steps are in [`docs/reproducibility.md`](docs/reproducibility.md).
 
-## Repository layout
-
-```text
-src/       10 ROS2 packages: perception, VO, mapping
-scripts/   build, demo, benchmark, and opt-in dataset download helpers
-tests/     synthetic ROS2 integration smoke test
-tools/     evaluation and reporting utilities
-docs/      algorithms, accepted public results, reproducibility, claim boundaries
-data/      small synthetic calibration assets only; TUM data is ignored
-```
-
 ## Reproducibility and testing
 
 Core tests do not require TUM data. Dataset integration is separate and opt-in. The accepted development workspace produced 75 tests with zero failures; public clean-tree verification is documented in [`docs/reproducibility.md`](docs/reproducibility.md). The fr1/xyz map rebuild was byte-identical under the frozen configuration.
@@ -135,7 +183,7 @@ Core tests do not require TUM data. Dataset integration is separate and opt-in. 
 - Perception precision/recall is measured on deterministic synthetic RGB-D scenes, not a physical camera.
 - VO and mapping are evaluated offline on public TUM sequences; no robot deployment or cross-device generalization is claimed.
 - VMware rosbag2 tests showed transport loss; PointCloud2 online paths remained usable.
-- RViz PointCloud2, Marker, Path, and TF displays worked; the RViz Map display had an llvmpipe GLSL issue.
+- RViz PointCloud2, Marker, Path, and TF displays worked; the dedicated synthetic demo excludes the Map display because that display had an llvmpipe GLSL issue.
 - There is no loop closure, pose-graph optimization, bundle adjustment, IMU fusion, TSDF, OctoMap, semantic mapping, or complete SLAM system.
 - Offline algorithm latency must not be interpreted as end-to-end ROS camera FPS.
 
