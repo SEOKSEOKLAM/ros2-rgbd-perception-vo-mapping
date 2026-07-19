@@ -1,4 +1,12 @@
-# Release Notes — v1.0.0-rc1
+# Release Notes — v1.0.0-rc2
+
+This release candidate replaces the abbreviated project license notice with the canonical, complete Apache License 2.0 text so that GitHub can identify the repository license as Apache-2.0.
+
+- No algorithms, parameters, data, tests, or reported results changed relative to v1.0.0-rc1.
+- `actions/checkout` was upgraded from v4 to v6; the remaining CI build and test procedure is unchanged.
+- The project scope and claim boundaries are unchanged.
+
+## v1.0.0-rc1
 
 This release candidate packages the validated RGB-D perception, visual odometry, and VO-guided incremental mapping portfolio as an independent public-safe repository.
 

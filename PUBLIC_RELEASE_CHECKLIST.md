@@ -27,11 +27,14 @@
 - [x] Mermaid, YAML, XML, JSON, CFF, Python, and shell syntax verified.
 - [x] No residual project processes after smoke test.
 - [x] Separate local clean clone reproduces the 10-package build, 75-test colcon suite, 4-test evaluator suite, and synthetic smoke test.
-- [x] Working tree clean and annotated `v1.0.0-rc1` tag created.
+- [x] `v1.0.0-rc1` tag and GitHub Pre-release recorded as an immutable baseline.
+- [x] Canonical Apache License 2.0 text is byte-identical to the official Apache source.
+- [x] Release build and dataset-free tests repeated before the rc2 commit.
+- [ ] Working tree clean and annotated `v1.0.0-rc2` tag created after main CI and License API gates pass.
 
 ## CI
 
-`CI_WORKFLOW_STATUS=CONFIGURED`. The workflow is part of the release candidate; the GitHub Actions run pages are the authoritative record of remote execution status.
+`CI_WORKFLOW_STATUS=CONFIGURED`. Pushes to `main` and tags matching `v*` run the workflow. `actions/checkout@v6` is used for the rc2 release candidate; GitHub Actions run pages remain the authoritative remote record.
 
 ## Final local QA record
 
@@ -42,3 +45,4 @@
 - Python trajectory evaluator: 4 tests PASS.
 - Synthetic ROS2 smoke: PASS.
 - Complete two-commit history scan: PASS; annotated release-candidate tag created only after the final tracked QA record.
+- Rc2 is a license-recognition and CI action update only; algorithms, parameters, data, tests, results, and claim boundaries are unchanged from rc1.

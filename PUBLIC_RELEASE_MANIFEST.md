@@ -44,7 +44,7 @@ Description: C++17/ROS2 RGB-D perception, ORB-PnP visual odometry, and VO-guided
 
 ## Licensing and release metadata
 
-- `LICENSE` — Apache-2.0 project license.
+- `LICENSE` — canonical complete Apache License 2.0 text, byte-identical to the official Apache source used for rc2 QA.
 - `THIRD_PARTY_NOTICES.md` — TUM attribution and dependency notices.
 - `CITATION.cff`, `CHANGELOG.md`, `RELEASE_NOTES.md`.
 - `PUBLIC_RELEASE_CHECKLIST.md` and this manifest.
@@ -61,6 +61,8 @@ Description: C++17/ROS2 RGB-D perception, ORB-PnP visual odometry, and VO-guided
 - Dataset-free: README Quick Start A and [`docs/reproducibility.md`](docs/reproducibility.md).
 - Synthetic smoke: `tests/integration_synthetic.sh`.
 - Opt-in TUM download: `scripts/download_tum_rgbd.sh`.
-- Candidate commit: the commit referenced by local annotated tag `v1.0.0-rc1` after final QA.
+- Candidate commit: the commit referenced by annotated tag `v1.0.0-rc2` after the main CI, GitHub License API, and tag CI gates pass.
+
+Rc2 changes only license/release metadata and the `actions/checkout` major version. Algorithms, parameters, data, tests, results, and public claim boundaries are unchanged from rc1.
 
 Suggested topics: `ros2`, `robotics`, `rgbd`, `computer-vision`, `visual-odometry`, `point-cloud`, `pcl`, `opencv`, `cpp`, `3d-mapping`.

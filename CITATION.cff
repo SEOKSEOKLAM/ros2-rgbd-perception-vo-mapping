@@ -5,8 +5,8 @@ authors:
   - family-names: "林"
     given-names: "梓爍"
     email: "a63088168@gmail.com"
-version: "1.0.0-rc1"
-date-released: "2026-07-17"
+version: "1.0.0-rc2"
+date-released: "2026-07-19"
 repository-code: "https://github.com/SEOKSEOKLAM/ros2-rgbd-perception-vo-mapping"
 license: "Apache-2.0"
 keywords:
